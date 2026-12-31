@@ -1,3 +1,40 @@
+### 📄 c:\Users\dell\Downloads\peddamandyam-panchayat\README.md
+*Saved at: 12/31/2026, 1:57:12 PM*
+
+**[REMOVED]**
+```
+(from line ~93)
+## Default Role Accounts (Seeded Automatically)
+
+```
+**[ADDED]**
+```
+93    ## Default Role Accounts
+```
+**[REMOVED]**
+```
+(from line ~95)
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Super Admin** | `superadmin@peddamandyam.local` | `SuperAdmin@2026` |
+| **Admin** | `admin@peddamandyam.local` | `Admin@2026` |
+| **Panchayat Secretary** | `secretary@peddamandyam.local` | `Secretary@2026` |
+| **Village Staff** | `staff@peddamandyam.local` | `Staff@2026` |
+| **Normal User** | `user@peddamandyam.local` | `User@2026` |
+
+```
+**[ADDED]**
+```
+95    Demo accounts are created during database initialization.
+96    
+97    For security:
+98    - Change all default passwords before deployment.
+99    - Never publish real credentials.
+100   - Use strong passwords and keep secrets in environment variables.
+```
+
+---
+
 ### 📄 c:\Users\dell\Downloads\peddamandyam-panchayat\backend\.gitignore
 *Saved at: 12/31/2026, 1:41:33 PM*
 

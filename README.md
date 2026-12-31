@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Peddamandyam Gram Panchayat – 22 Villages Digital Portal
 
 Full-stack web application with cleanly separated **Frontend** (`HTML`, `CSS`, `JS`) and **Backend** (`Node.js`, `Express`, `MySQL`, `JWT RBAC`).
@@ -89,12 +90,14 @@ peddamandyam-panchayat/
 
 ---
 
-## Default Role Accounts (Seeded Automatically)
+## Default Role Accounts
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Super Admin** | `superadmin@peddamandyam.local` | `SuperAdmin@2026` |
-| **Admin** | `admin@peddamandyam.local` | `Admin@2026` |
-| **Panchayat Secretary** | `secretary@peddamandyam.local` | `Secretary@2026` |
-| **Village Staff** | `staff@peddamandyam.local` | `Staff@2026` |
-| **Normal User** | `user@peddamandyam.local` | `User@2026` |
+Demo accounts are created during database initialization.
+
+For security:
+- Change all default passwords before deployment.
+- Never publish real credentials.
+- Use strong passwords and keep secrets in environment variables.
+=======
+# PeddaMandyam-village-website
+>>>>>>> e487f74dda14f2e0a9f712bda319262755bbc7bf
