@@ -1,0 +1,23 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Database backups
+*.sql
+*.sql.gz
+# Separate project - do not upload
+/smart-student-management-system/

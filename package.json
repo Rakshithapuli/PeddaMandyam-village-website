@@ -1,0 +1,13 @@
+{
+  "name": "peddamandyam-panchayat",
+  "version": "1.0.0",
+  "scripts": {
+    "init-db": "node backend/initDb.js",
+    "start": "node backend/server.js",
+    "dev": "npm --prefix backend run dev"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0"
+  }
+}

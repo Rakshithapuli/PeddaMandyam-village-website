@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peddamandyam Gram Panchayat | 22 Villages Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="gp-shell" id="appShell">
+  <!-- FULL-WIDTH HERO BANNER (Matches Reference Mockup) -->
+  <header class="gp-banner no-print">
+    <div class="gp-banner-inner">
+      <div class="banner-leader-wrap">
+        <img src="assets/leader.jpg" alt="Peddamandyam Gram Panchayat" class="banner-leader">
+      </div>
+      <div class="banner-center">
+        <div class="banner-title-navy" id="bannerTitleNavy">PEDDAMANDYAM</div>
+        <div class="banner-title-green" id="bannerTitleGreen">GRAM PANCHAYAT</div>
+        <div class="banner-pill" id="bannerVillageCountPill">22 Villages Dashboard</div>
+        <div class="banner-swoosh"></div>
+        <div class="banner-tagline" id="bannerTagline">Digital Panchayat &bull; Smart Village &bull; Better Tomorrow</div>
+      </div>
+      <div class="banner-sign-wrap">
+        <div class="sign-frame">
+          <img src="assets/signboard.jpg" alt="పెద్దమండ్యం PEDDAMANDYAM" class="banner-signboard">
+        </div>
+        <div class="sign-posts"><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Angled Navy Utility Bar -->
+    <div class="banner-util-bar">
+      <button type="button" class="util-btn" onclick="showHome()">🏠 <span data-i18n="navHome">Home</span></button>
+      <span class="util-sep">|</span>
+      <button type="button" class="util-btn" onclick="openCitizenSection()">📢 <span data-i18n="navCitizen">Citizen Grievance</span></button>
+      <span class="util-sep">|</span>
+      <button type="button" class="util-btn lang-toggle-btn" onclick="toggleLanguage()">🌐 తెలుగు</button>
+      <span class="util-sep">|</span>
+      <button type="button" class="util-btn super-util-btn" id="topUserBtn" onclick="handleTopAccountClick()">👑 <span id="topUserLabel">Super Admin / Login</span> ▾</button>
+      <span class="util-sep hidden" id="topLogoutSep">|</span>
+      <button type="button" class="util-btn hidden" id="topLogoutBtn" onclick="logout()">↪ <span data-i18n="signOut">Logout</span></button>
+    </div>
+  </header>
+
+  <!-- BODY: SIDEBAR + MAIN -->
+  <div class="gp-body">
+    <aside class="gp-sidebar no-print">
+      <nav class="nav">
+        <button class="active" id="nav-home" onclick="showHome()"><span class="ico">🏠</span><span data-i18n="navDashboard">Dashboard</span></button>
+        <button id="nav-villages" onclick="showVillageList()"><span class="ico">📍</span><span id="navVillagesLabel">Villages (22)</span><span class="nav-chev">›</span></button>
+        <button id="nav-people" onclick="openModuleGlobal('people')"><span class="ico">👥</span><span data-i18n="navVoters">Voters &amp; Aadhar</span></button>
+        <button id="nav-complaints" onclick="openModuleGlobal('complaints')"><span class="ico">📋</span><span data-i18n="navComplaints">Complaints</span></button>
+        <button id="nav-lights" onclick="openModuleGlobal('lights')"><span class="ico">💡</span><span data-i18n="navLights">Street Lights</span></button>
+        <button id="nav-schemes" onclick="openModuleGlobal('schemes')"><span class="ico">🏛️</span><span data-i18n="navSchemes">Govt Schemes</span></button>
+        <button id="nav-motors" onclick="openModuleGlobal('motors')"><span class="ico">🚰</span><span data-i18n="navMotors">Bore Motors</span></button>
+        <button id="nav-students" onclick="openModuleGlobal('students')"><span class="ico">🎓</span><span data-i18n="navStudents">School Students</span></button>
+        <button id="nav-reports" onclick="openReportsPage()"><span class="ico">📊</span><span data-i18n="navReports">Reports</span></button>
+        <button id="nav-citizen" onclick="openCitizenSection()"><span class="ico">📢</span><span data-i18n="navCitizenShort">Public Grievance</span></button>
+        <button id="nav-report-issue" onclick="openReportPortalIssueModal()"><span class="ico">🚩</span><span data-i18n="navReportIssue">Report Portal Issue</span></button>
+      </nav>
+
+      <!-- SUPER ADMIN DEDICATED SECTION (Always visible entry; unlocks tools for Super Admin) -->
+      <div class="super-sidebar-box">
+        <div class="nav-label super-nav-label">👑 SUPER ADMIN</div>
+        <nav class="nav">
+          <button id="nav-super-entry" class="super-entry-btn" onclick="openSuperAdminEntry()"><span class="ico">👑</span><span>Super Admin Login</span></button>
+          <div id="superAdminNavItems" class="hidden">
+            <button id="nav-estimations" onclick="openEstimationsPage()"><span class="ico">📐</span><span data-i18n="navEstimations">Roads &amp; Drainage Est.</span></button>
+            <button id="nav-portal_issues" onclick="openModuleGlobal('portal_issues')"><span class="ico">🛠️</span><span data-i18n="navPortalIssues">Portal Issues</span></button>
+            <button id="nav-manage-villages" onclick="openManageVillagesPage()"><span class="ico">🏘</span><span data-i18n="navManageVillages">Manage Villages</span></button>
+            <button id="nav-cms" onclick="openCmsPage()"><span class="ico">⚙</span><span data-i18n="navCms">Schemes &amp; Site CMS</span></button>
+            <button id="nav-users" onclick="openUsersPage()"><span class="ico">🛡</span><span data-i18n="navUsers">Manage Users</span></button>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="gp-main">
+      <!-- Print Letterhead -->
+      <div class="print-letterhead">
+        <h2>PEDDAMANDYAM GRAM PANCHAYAT &bull; ANNAMAYYA DISTRICT, ANDHRA PRADESH</h2>
+        <div id="printReportMeta"></div>
+      </div>
+
+      <!-- Live Announcement Banner (Controlled by Super Admin CMS) -->
+      <div id="dashAnnouncement" class="announcement-bar hidden"></div>
+
+      <!-- ==================== HOME DASHBOARD (MATCHES MOCKUP) ==================== -->
+      <section id="home">
+        <!-- 7 Colorful KPI Stat Cards -->
+        <div class="kpi-strip">
+          <button class="kpi-card kpi-1" onclick="showVillageList()">
+            <div class="kpi-ico">👥</div>
+            <div class="kpi-num" id="stat-villages">22</div>
+            <div class="kpi-label" data-i18n="statVillagesShort">Villages</div>
+          </button>
+          <button class="kpi-card kpi-2" onclick="openModuleGlobal('people')">
+            <div class="kpi-ico">🪪</div>
+            <div class="kpi-sub-top" data-i18n="kpiVoters">Voters Records</div>
+            <div class="kpi-num" id="stat-voters">0</div>
+          </button>
+          <button class="kpi-card kpi-3" onclick="openModuleGlobal('complaints')">
+            <div class="kpi-ico">📋</div>
+            <div class="kpi-sub-top" data-i18n="navComplaints">Complaints</div>
+            <div class="kpi-num" id="stat-complaints">0</div>
+            <div class="kpi-hint" id="stat-complaints-hint">(Pending: 0)</div>
+          </button>
+          <button class="kpi-card kpi-4" onclick="openModuleGlobal('lights')">
+            <div class="kpi-ico">💡</div>
+            <div class="kpi-sub-top" data-i18n="navLights">Street Lights</div>
+            <div class="kpi-num" id="stat-lights">183</div>
+            <div class="kpi-hint" id="stat-lights-hint">(Working: 27)</div>
+          </button>
+          <button class="kpi-card kpi-5" onclick="openModuleGlobal('schemes')">
+            <div class="kpi-ico">🏛️</div>
+            <div class="kpi-sub-top" data-i18n="navSchemes">Govt Schemes</div>
+            <div class="kpi-num" id="stat-welfare">0</div>
+            <div class="kpi-hint" data-i18n="kpiEligible">Eligible Beneficiaries</div>
+          </button>
+          <button class="kpi-card kpi-6" onclick="openModuleGlobal('motors')">
+            <div class="kpi-ico">🚰</div>
+            <div class="kpi-sub-top" data-i18n="navMotors">Bore Motors</div>
+            <div class="kpi-num" id="stat-motors">0</div>
+            <div class="kpi-hint" id="stat-motors-hint">(Working: 0)</div>
+          </button>
+          <button class="kpi-card kpi-7" onclick="openModuleGlobal('students')">
+            <div class="kpi-ico">🎓</div>
+            <div class="kpi-sub-top" data-i18n="kpiStudents">Students</div>
+            <div class="kpi-num" id="stat-students">0</div>
+          </button>
+        </div>
+
+        <!-- 22 Villages List Bar + 4-Column Exact Order Grid -->
+        <div class="villages-panel" id="villageDirectoryHead">
+          <div class="villages-panel-head">
+            <div class="vp-title">📍 <span id="villagesListTitle">22 Villages List</span></div>
+            <div class="vp-search-wrap">
+              <span class="vp-search-ico">🔍</span>
+              <input id="villageSearch" data-i18n-placeholder="searchVillagePh" placeholder="Search Village..." oninput="renderVillages()">
+            </div>
+          </div>
+          <div class="villages-4col" id="villageGrid"></div>
+        </div>
+
+        <!-- 6 Illustrated Action Cards Row (Exact Match to Mockup Bottom Row) -->
+        <div class="quick-cards-grid">
+          <div class="q-card">
+            <div class="q-thumb thumb-voters">
+              <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="95" rx="8" fill="url(#gv1)"/>
+                <rect x="28" y="14" width="124" height="67" rx="7" fill="#fff" stroke="#bcd5ee" stroke-width="1.5"/>
+                <rect x="28" y="14" width="124" height="16" rx="7" fill="#0d5bb5"/>
+                <circle cx="52" cy="52" r="14" fill="#d8e9fb"/>
+                <circle cx="52" cy="48" r="6" fill="#0d5bb5"/>
+                <path d="M40 64c2-6 22-6 24 0" fill="#0d5bb5"/>
+                <rect x="76" y="40" width="60" height="6" rx="3" fill="#2d5a8a"/>
+                <rect x="76" y="51" width="44" height="5" rx="2.5" fill="#89a7c7"/>
+                <rect x="76" y="61" width="52" height="5" rx="2.5" fill="#18a34a"/>
+                <defs><linearGradient id="gv1" x1="0" y1="0" x2="180" y2="95"><stop stop-color="#e3f1ff"/><stop offset="1" stop-color="#c4dffb"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h4>Voters &amp; Aadhar<br>Contact Details</h4>
+            <button class="q-btn qb-blue" onclick="openModuleGlobal('people')">View Details →</button>
+          </div>
+
+          <div class="q-card">
+            <div class="q-thumb thumb-complaints">
+              <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="95" rx="8" fill="url(#gv2)"/>
+                <path d="M52 46l48-22v44L52 46z" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                <rect x="44" y="38" width="14" height="18" rx="4" fill="#1e3a5f"/>
+                <rect x="52" y="54" width="10" height="20" rx="4" fill="#334155" transform="rotate(-12 52 54)"/>
+                <circle cx="114" cy="46" r="16" fill="#16a34a" opacity=".18"/>
+                <path d="M108 46l5 5 10-11" stroke="#15803d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M126 28c6 5 9 11 9 18s-3 13-9 18" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+                <defs><linearGradient id="gv2" x1="0" y1="0" x2="180" y2="95"><stop stop-color="#e8fff0"/><stop offset="1" stop-color="#c7f5d8"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h4>Complaints &amp;<br>Status</h4>
+            <button class="q-btn qb-green" onclick="openCitizenSection()">Track Status →</button>
+          </div>
+
+          <div class="q-card">
+            <div class="q-thumb thumb-lights">
+              <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="95" rx="8" fill="url(#gv3)"/>
+                <circle cx="68" cy="30" r="24" fill="#fde047" opacity=".25"/>
+                <circle cx="114" cy="30" r="24" fill="#fde047" opacity=".25"/>
+                <rect x="88" y="24" width="5" height="65" fill="#94a3b8"/>
+                <path d="M90 30 Q74 22 64 28 M90 30 Q106 22 116 28" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+                <ellipse cx="64" cy="29" rx="9" ry="4" fill="#fef08a"/>
+                <ellipse cx="116" cy="29" rx="9" ry="4" fill="#fef08a"/>
+                <rect x="0" y="82" width="180" height="13" fill="#0f172a" opacity=".7"/>
+                <defs><linearGradient id="gv3" x1="0" y1="0" x2="0" y2="95"><stop stop-color="#1e293b"/><stop offset=".65" stop-color="#334155"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h4>Street Lights<br>Survey &amp; Poles</h4>
+            <button class="q-btn qb-orange" onclick="openModuleGlobal('lights')">View Details →</button>
+          </div>
+
+          <div class="q-card">
+            <div class="q-thumb thumb-schemes">
+              <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="95" rx="8" fill="url(#gv4)"/>
+                <circle cx="90" cy="48" r="32" fill="#fff" opacity=".85"/>
+                <circle cx="90" cy="31" r="7" fill="#16a34a"/>
+                <circle cx="74" cy="38" r="5.5" fill="#0879df"/>
+                <circle cx="106" cy="38" r="5.5" fill="#f59e0b"/>
+                <path d="M62 56c8 12 20 18 28 18s20-6 28-18c-8 4-18 6-28 6s-20-2-28-6z" fill="#16a34a"/>
+                <path d="M74 52c5 6 11 9 16 9s11-3 16-9" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
+                <defs><linearGradient id="gv4" x1="0" y1="0" x2="180" y2="95"><stop stop-color="#f5ebff"/><stop offset="1" stop-color="#e3cdfc"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h4>Govt Schemes<br>Eligible List</h4>
+            <button class="q-btn qb-purple" onclick="openModuleGlobal('schemes')">Check Eligibility →</button>
+          </div>
+
+          <div class="q-card">
+            <div class="q-thumb thumb-motors">
+              <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="95" rx="8" fill="url(#gv5)"/>
+                <rect x="48" y="34" width="66" height="36" rx="8" fill="#0369a1"/>
+                <rect x="56" y="40" width="46" height="4" rx="2" fill="#38bdf8"/>
+                <rect x="56" y="48" width="46" height="4" rx="2" fill="#38bdf8"/>
+                <rect x="56" y="56" width="46" height="4" rx="2" fill="#38bdf8"/>
+                <circle cx="122" cy="52" r="16" fill="#0284c7" stroke="#0c4a6e" stroke-width="3"/>
+                <circle cx="122" cy="52" r="6" fill="#e0f2fe"/>
+                <rect x="116" y="20" width="12" height="18" rx="3" fill="#0284c7"/>
+                <rect x="44" y="70" width="84" height="7" rx="3" fill="#0f172a" opacity=".7"/>
+                <defs><linearGradient id="gv5" x1="0" y1="0" x2="180" y2="95"><stop stop-color="#dcfce7"/><stop offset="1" stop-color="#bae6fd"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h4>Bore Motors<br>Details</h4>
+            <button class="q-btn qb-teal" onclick="openModuleGlobal('motors')">View Details →</button>
+          </div>
+
+          <div class="q-card">
+            <div class="q-thumb thumb-students">
+              <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="95" rx="8" fill="url(#gv6)"/>
+                <circle cx="52" cy="36" r="11" fill="#fde68a"/><path d="M36 74c2-16 30-16 32 0z" fill="#0284c7"/>
+                <circle cx="90" cy="32" r="12" fill="#fed7aa"/><path d="M72 74c2-18 34-18 36 0z" fill="#16a34a"/>
+                <circle cx="128" cy="36" r="11" fill="#fde68a"/><path d="M112 74c2-16 30-16 32 0z" fill="#2563eb"/>
+                <rect x="74" y="56" width="32" height="16" rx="3" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+                <defs><linearGradient id="gv6" x1="0" y1="0" x2="180" y2="95"><stop stop-color="#ecfccb"/><stop offset="1" stop-color="#bbf7d0"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h4>School Students<br>Details</h4>
+            <button class="q-btn qb-lime" onclick="openModuleGlobal('students')">View Details →</button>
+          </div>
+        </div>
+
+        <!-- AP Government Welfare Links (Dynamically Controlled by Super Admin CMS) -->
+        <div class="section-head welfare-head">
+          <div>
+            <h2 data-i18n="welfareHeadTitle">AP Government Welfare &amp; Beneficiary Services</h2>
+            <p data-i18n="welfareHeadSub">Scheme awareness, eligibility screening and application follow-up — verify active rules against current Government Orders.</p>
+          </div>
+        </div>
+        <div class="welfare-links" id="dashWelfareLinks"></div>
+
+        <!-- Recent Audit Activity (Officials & Super Admin) -->
+        <div class="panel hidden" id="activityPanel">
+          <h3 data-i18n="activityTitle">Recent Audit Activity</h3>
+          <div class="muted" data-i18n="activitySub">Latest logins, citizen complaints, and record updates</div>
+          <div class="activity-list" id="activityList"></div>
+        </div>
+
+        <div class="notice"><b data-i18n="privacyTitle">Privacy &amp; accuracy:</b> <span id="dashPrivacyNotice" data-i18n="privacyText">Aadhaar numbers, voter information, phone numbers and school-student records are sensitive. Full 12-digit Aadhaar numbers are automatically blocked. Portal issues, roads/drainage estimations, scheme changes, and user-data updates are restricted to Super Admin.</span></div>
+      </section>
+
+      <!-- ==================== PUBLIC CITIZEN GRIEVANCE & TRACKING ==================== -->
+      <section id="citizenSection" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="citizen-grid">
+          <div class="panel citizen-card">
+            <h3 data-i18n="submitGrievanceTitle">Submit a Public Grievance</h3>
+            <div class="muted" data-i18n="submitGrievanceSub">No login required. You will receive a unique Tracking ID immediately.</div>
+            <form id="publicComplaintForm" class="citizen-form">
+              <div class="field">
+                <label for="pubVillage" data-i18n="lblVillage">Select Village / Street</label>
+                <select id="pubVillage" name="villageId" required></select>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="pubName" data-i18n="lblYourName">Your Full Name</label>
+                  <input id="pubName" name="complainantName" type="text" required data-i18n-placeholder="phName" placeholder="Enter your name">
+                </div>
+                <div class="field">
+                  <label for="pubMobile" data-i18n="lblMobile">Mobile Number (optional)</label>
+                  <input id="pubMobile" name="contactNumber" type="tel" data-i18n-placeholder="phMobile" placeholder="10-digit mobile number">
+                </div>
+              </div>
+              <div class="field">
+                <label for="pubCategory" data-i18n="lblCategory">Complaint Category</label>
+                <select id="pubCategory" name="category" required>
+                  <option value="Road" data-i18n="catRoad">Road</option>
+                  <option value="drainage" data-i18n="catDrainage">Drainage</option>
+                  <option value="water" data-i18n="catWater">Water Supply</option>
+                  <option value="sanitation" data-i18n="catSanitation">Sanitation</option>
+                  <option value="streetlight" data-i18n="catStreetlight">Street Light</option>
+                  <option value="other" data-i18n="catOther">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pubDetails" data-i18n="lblDetails">Complaint Details</label>
+                <textarea id="pubDetails" name="details" required data-i18n-placeholder="phDetails" placeholder="Describe the issue and exact landmark..."></textarea>
+              </div>
+              <div id="pubFormError" class="form-error hidden"></div>
+              <button type="submit" id="pubSubmitBtn" class="btn" data-i18n="btnSubmitGrievance">Submit Grievance</button>
+            </form>
+            <div id="pubReceipt" class="receipt-box hidden"></div>
+          </div>
+
+          <div class="panel citizen-card">
+            <h3 data-i18n="trackGrievanceTitle">Track Complaint Status</h3>
+            <div class="muted" data-i18n="trackGrievanceSub">Enter your Tracking ID (e.g., PMD-2026-0001) to check live status.</div>
+            <form id="trackComplaintForm" class="track-form">
+              <input id="trackCodeInput" type="text" required data-i18n-placeholder="phTrackCode" placeholder="e.g., PMD-2026-0001">
+              <button type="submit" class="btn" id="trackSubmitBtn" data-i18n="btnTrackNow">Check Status</button>
+            </form>
+            <div id="trackError" class="form-error hidden"></div>
+            <div id="trackResult" class="track-result hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VILLAGE WORKSPACE ==================== -->
+      <section id="villagePage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="village-title">
+          <div>
+            <div class="muted" data-i18n="villageDashTag">VILLAGE DASHBOARD</div>
+            <h2 id="villageName"></h2>
+            <div class="muted" data-i18n="villageDashSub">Village-wise information and service records</div>
+          </div>
+          <div class="village-title-actions">
+            <span class="pill" id="villageCodeBadge">Village workspace</span>
+            <button class="btn secondary sm" onclick="printVillageSummary()" data-i18n="btnPrintVillage">🖨 Print village summary</button>
+          </div>
+        </div>
+        <div class="module-grid" id="moduleGrid"></div>
+        <div id="moduleContent"></div>
+        <div id="villagePrintReport" class="print-only-report"></div>
+      </section>
+
+      <!-- ==================== GLOBAL MODULE PAGE (WITH STREETLIGHT 22-VILLAGE SHEET) ==================== -->
+      <section id="globalModulePage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div id="streetLightSurveyBox" class="panel hidden" style="margin-top:0;margin-bottom:14px"></div>
+        <div class="panel" style="margin-top:0">
+          <h3 id="globalModuleTitle"></h3>
+          <div class="muted" id="globalModuleSub"></div>
+          <div class="toolbar no-print" id="globalToolbar"></div>
+          <div id="globalRecordTable"></div>
+        </div>
+      </section>
+
+      <!-- ==================== REPORTS CENTER ==================== -->
+      <section id="reportsPage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="panel" style="margin-top:0">
+          <h3>📊 Panchayat Reports &amp; Exports</h3>
+          <div class="muted">Generate CSV / Excel files and print-ready reports across all 22 Peddamandyam villages.</div>
+          <div class="reports-grid">
+            <div class="rep-card">
+              <h4>💡 22-Village Street Light Survey Sheet</h4>
+              <p class="muted">Working, Not Working &amp; New Lights Required across all 22 villages in exact S/No order.</p>
+              <div class="panel-actions">
+                <button class="btn sm" onclick="exportStreetlightSurveyCSV()">⬇ Export CSV</button>
+                <button class="btn secondary sm" onclick="openModuleGlobal('lights')">Open Sheet</button>
+              </div>
+            </div>
+            <div class="rep-card">
+              <h4>📋 Panchayat Complaints Register</h4>
+              <p class="muted">All registered public &amp; village complaints with tracking IDs and resolution status.</p>
+              <button class="btn sm" onclick="openModuleGlobal('complaints')">Open &amp; Export</button>
+            </div>
+            <div class="rep-card">
+              <h4>🏛️ Government Schemes &amp; Welfare</h4>
+              <p class="muted">Scheme-wise eligibility and beneficiary tracking across 22 villages.</p>
+              <button class="btn sm" onclick="openModuleGlobal('schemes')">Open &amp; Export</button>
+            </div>
+            <div class="rep-card">
+              <h4>📐 Roads &amp; Drainage Estimations</h4>
+              <p class="muted">Super Admin engineering measurements, material calculations &amp; budget sheets.</p>
+              <button class="btn sm" onclick="openEstimationsPage()">Open Estimations</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SUPER ADMIN: ROADS & DRAINAGE ESTIMATIONS ==================== -->
+      <section id="estimationsPage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="panel" style="margin-top:0">
+          <div class="panel-head">
+            <div>
+              <h3>📐 Roads &amp; Drainage Measurements, Estimations &amp; Calculations</h3>
+              <div class="muted">Super Admin exclusive engineering calculator — live area, volume, material breakdown &amp; budget estimation</div>
+            </div>
+            <div class="panel-actions no-print">
+              <button class="btn secondary sm" onclick="exportEstimationsCSV()">⬇ Export CSV</button>
+              <button class="btn secondary sm" onclick="printEstimationsReport()">🖨 Print Estimation Sheet</button>
+            </div>
+          </div>
+
+          <div class="est-summary-grid" id="estSummaryGrid"></div>
+
+          <form id="estimationForm" class="est-form no-print">
+            <input type="hidden" name="id" id="estEditId">
+            <div class="est-form-head">
+              <strong id="estFormHeading">New Measurement &amp; Cost Estimation</strong>
+              <button type="button" class="btn secondary sm hidden" id="estCancelEditBtn" onclick="resetEstimationForm()">Cancel edit</button>
+            </div>
+            <div class="est-grid">
+              <div class="field"><label>Village *</label><select id="estVillage" name="village_id" required></select></div>
+              <div class="field"><label>Work Type *</label>
+                <select id="estWorkType" name="work_type" onchange="recalcEstimationPreview()" required>
+                  <option>CC Road</option><option>BT Road</option><option>Gravel / Metal Road</option>
+                  <option>Open Side Drain</option><option>Covered RCC Drain</option><option>Culvert / Cross Drainage</option>
+                  <option>Road &amp; Drain Repair</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field"><label>Work Title *</label><input id="estTitle" name="work_title" required placeholder="e.g., CC Road in Chakali Street"></div>
+              <div class="field"><label>Location / Street Details</label><input id="estLocation" name="location_details" placeholder="From / To landmark"></div>
+              <div class="field"><label>Length (m) *</label><input id="estLength" name="length_m" type="number" step="0.01" min="0" value="100" oninput="recalcEstimationPreview()" required></div>
+              <div class="field"><label>Width (m) *</label><input id="estWidth" name="width_m" type="number" step="0.01" min="0" value="3.5" oninput="recalcEstimationPreview()" required></div>
+              <div class="field"><label>Depth / Thickness (m) *</label><input id="estDepth" name="depth_m" type="number" step="0.01" min="0" value="0.15" oninput="recalcEstimationPreview()" required></div>
+              <div class="field"><label>Calculation Basis</label>
+                <select id="estBasis" name="calc_basis" onchange="recalcEstimationPreview()">
+                  <option value="volume">Per cu.m (Volume)</option>
+                  <option value="area">Per sq.m (Area)</option>
+                </select>
+              </div>
+              <div class="field"><label>Unit Rate (₹) *</label><input id="estRate" name="unit_rate" type="number" step="1" min="0" value="6500" oninput="recalcEstimationPreview()" required></div>
+              <div class="field"><label>Contingency / Labour (%)</label><input id="estContingency" name="contingency_pct" type="number" step="0.5" min="0" max="100" value="10" oninput="recalcEstimationPreview()"></div>
+              <div class="field"><label>Related Complaint Code (optional)</label><input id="estComplaintCode" name="related_complaint_code" placeholder="e.g., PMD-2026-0001"></div>
+              <div class="field"><label>Status</label>
+                <select id="estStatus" name="status">
+                  <option>Draft</option><option selected>Estimated</option><option>Submitted for Sanction</option>
+                  <option>Sanctioned</option><option>In Progress</option><option>Completed</option>
+                </select>
+              </div>
+              <div class="field full"><label>Engineer / Work Remarks</label><textarea id="estRemarks" name="remarks" placeholder="Specification, soil condition, sanction notes..."></textarea></div>
+            </div>
+
+            <div class="calc-preview" id="estCalcPreview"></div>
+            <div id="estFormError" class="form-error hidden"></div>
+            <div class="dialog-actions" style="margin-top:10px">
+              <button type="submit" class="btn" id="estSaveBtn">Save Estimation</button>
+            </div>
+          </form>
+
+          <div class="toolbar no-print">
+            <select id="estFilterVillage" onchange="loadEstimations()"><option value="">All villages</option></select>
+            <select id="estFilterStatus" onchange="loadEstimations()">
+              <option value="">All statuses</option>
+              <option>Draft</option><option>Estimated</option><option>Submitted for Sanction</option><option>Sanctioned</option><option>In Progress</option><option>Completed</option>
+            </select>
+          </div>
+          <div id="estimationsTableWrap"></div>
+        </div>
+
+        <div class="panel no-print">
+          <h3>🔗 Related Roads &amp; Drainage Complaints (Super Admin View)</h3>
+          <div class="muted">Includes public Road/Drainage complaints and Super Admin-only estimation issues. Click "＋ Estimate" to pre-fill the calculator above.</div>
+          <div id="relatedEstIssuesWrap"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SUPER ADMIN: MANAGE VILLAGES ==================== -->
+      <section id="manageVillagesPage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="panel" style="margin-top:0">
+          <h3>🏘 Manage Villages &amp; Streets (Super Admin)</h3>
+          <div class="muted">Add new villages/habitations or update names &amp; order (currently 22 villages with #8 Chakali Street and #12 Vidyanagar).</div>
+          <form id="createVillageForm" class="user-create-grid">
+            <div class="field"><label>New Village / Street Name *</label><input name="name" required placeholder="e.g., New Colony"></div>
+            <div class="field"><label>Code (optional)</label><input name="code" placeholder="Auto (e.g., V23)"></div>
+            <div class="field user-submit-col"><label>&nbsp;</label><button class="btn" type="submit">＋ Add Village</button></div>
+          </form>
+          <div id="villageManageError" class="form-error hidden"></div>
+          <div id="manageVillagesTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SUPER ADMIN: SCHEMES & WEBSITE CMS ==================== -->
+      <section id="cmsPage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="panel" style="margin-top:0">
+          <h3>⚙ Schemes &amp; Website Control Center (Super Admin Only)</h3>
+          <div class="muted">Add or update Government Schemes and edit live website text, banners, and notices.</div>
+          <div class="auth-tabs" style="max-width:440px;margin:14px 0">
+            <button type="button" id="cmsTabSchemes" class="active" onclick="switchCmsTab('schemes')">🏛️ Manage Schemes</button>
+            <button type="button" id="cmsTabSite" onclick="switchCmsTab('site')">🌐 Website Settings</button>
+          </div>
+
+          <div id="cmsSchemesSection">
+            <form id="schemeForm" class="user-create-grid">
+              <input type="hidden" name="id" id="schemeEditId">
+              <div class="field"><label>Scheme Name *</label><input id="scName" name="name" required placeholder="e.g., Solar Village Scheme"></div>
+              <div class="field"><label>Short Description</label><input id="scDesc" name="short_desc" placeholder="Eligibility / benefit summary"></div>
+              <div class="field"><label>Official Portal URL (optional)</label><input id="scUrl" name="portal_url" type="url" placeholder="https://..."></div>
+              <div class="field"><label>Icon Emoji</label><input id="scIcon" name="icon" value="🏛️" maxlength="6"></div>
+              <div class="field"><label>Card Theme</label>
+                <select id="scTheme" name="color_theme">
+                  <option value="pension">Blue (Pension)</option><option value="education">Green (Education)</option>
+                  <option value="farmer">Orange (Farmer)</option><option value="women">Pink (Women)</option>
+                  <option value="p4">Teal (P4)</option><option value="gsws">Purple (GSWS)</option>
+                </select>
+              </div>
+              <div class="field"><label>Show Card on Portal?</label>
+                <select id="scShow" name="show_on_portal">
+                  <option value="1">Yes — Show on Home Portal</option>
+                  <option value="0">Dropdown only</option>
+                </select>
+              </div>
+              <div class="field full" style="flex-direction:row;gap:8px;align-items:center">
+                <button class="btn" type="submit" id="scSaveBtn">＋ Add New Scheme</button>
+                <button type="button" class="btn secondary hidden" id="scCancelBtn" onclick="resetSchemeForm()">Cancel edit</button>
+              </div>
+            </form>
+            <div id="schemeFormError" class="form-error hidden"></div>
+            <div id="cmsSchemesTableWrap"></div>
+          </div>
+
+          <div id="cmsSiteSection" class="hidden">
+            <form id="siteSettingsForm" class="form-grid" style="margin-top:12px">
+              <div class="field"><label>Panchayat Name</label><input name="panchayat_name" id="set_panchayat_name"></div>
+              <div class="field"><label>Subtitle</label><input name="panchayat_subtitle" id="set_panchayat_subtitle"></div>
+              <div class="field full"><label>Banner Tagline</label><input name="district_tag" id="set_district_tag"></div>
+              <div class="field full"><label>Live Announcement Banner (leave blank to hide)</label><input name="announcement_banner" id="set_announcement_banner" placeholder="e.g., Gram Sabha on Friday at 10 AM"></div>
+              <div class="field full"><label>Privacy Notice Text</label><textarea name="privacy_notice" id="set_privacy_notice"></textarea></div>
+              <div class="field"><label>Footer Banner Text</label><input name="footer_title" id="set_footer_title"></div>
+              <div class="field"><label>Footer Powered-By Text</label><input name="footer_sub" id="set_footer_sub"></div>
+              <div class="field full"><button class="btn" type="submit" id="saveSettingsBtn">💾 Save Website Changes</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SUPER ADMIN: USERS MANAGEMENT ==================== -->
+      <section id="usersPage" class="hidden">
+        <button class="back" onclick="showHome()" data-i18n="backToOverview">← Back to dashboard</button>
+        <div class="panel" style="margin-top:0">
+          <h3 data-i18n="usersTitle">🛡 User &amp; Role Management (Super Admin)</h3>
+          <div class="muted" data-i18n="usersSub">Create and update Super Admin, Admin, Secretary, Staff, and Normal User accounts.</div>
+          <form id="createUserForm" class="user-create-grid">
+            <div class="field"><label>Full Name *</label><input name="full_name" required placeholder="e.g., Ramesh Kumar"></div>
+            <div class="field"><label>Email *</label><input name="email" type="email" required placeholder="name@peddamandyam.local"></div>
+            <div class="field"><label>Mobile</label><input name="mobile" type="tel" placeholder="10-digit mobile"></div>
+            <div class="field"><label>Role *</label>
+              <select name="role" required>
+                <option value="citizen">Normal User</option>
+                <option value="staff">Village Staff</option>
+                <option value="secretary">Panchayat Secretary</option>
+                <option value="admin">Admin</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="field"><label>Password *</label><input name="password" type="password" required minlength="6" placeholder="Min 6 characters"></div>
+            <div class="field user-submit-col"><label>&nbsp;</label><button class="btn" type="submit" data-i18n="btnCreateAccount">＋ Create account</button></div>
+          </form>
+          <div id="userFormError" class="form-error hidden"></div>
+          <div id="usersTableWrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM FULL-WIDTH FOOTER BAR (Matches Mockup) -->
+  <footer class="gp-footer no-print">
+    <div class="gp-footer-left">
+      <span class="gp-footer-ico">👥</span>
+      <span id="dashFooterTitle">Peddamandyam Gram Panchayat – Working for a Developed and Prosperous Village</span>
+    </div>
+    <div class="gp-footer-right" id="dashFooterSub">Powered by Peddamandyam GP</div>
+  </footer>
+</div>
+
+<!-- ROLE SIGN-IN / REGISTER MODAL -->
+<div class="modal" id="loginModal">
+  <div class="dialog login-dialog">
+    <div class="login-modal-head">
+      <div>
+        <div class="tag">PEDDAMANDYAM GRAM PANCHAYAT</div>
+        <h3 style="margin:2px 0 0">Portal Sign In &amp; User Registration</h3>
+      </div>
+      <button type="button" class="close-x" onclick="closeLoginModal()">✕</button>
+    </div>
+    <div class="auth-tabs" style="margin-top:12px">
+      <button type="button" id="tabLoginBtn" class="active" onclick="switchAuthTab('login')">Sign In</button>
+      <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')">Register Normal User</button>
+    </div>
+    <form id="loginForm" class="login-form">
+      <div class="field">
+        <label for="loginEmail" data-i18n="lblEmail">Official / User Email</label>
+        <input id="loginEmail" name="email" type="email" required autocomplete="username" placeholder="superadmin@peddamandyam.local">
+      </div>
+      <div class="field">
+        <label for="loginPassword" data-i18n="lblPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+      </div>
+      <div id="loginError" class="form-error hidden"></div>
+      <button type="submit" id="loginBtn" class="btn login-submit" data-i18n="btnSignIn">Sign in to Portal</button>
+    </form>
+    <form id="registerForm" class="login-form hidden">
+      <div class="field"><label>Full Name *</label><input name="full_name" required placeholder="Your full name"></div>
+      <div class="field"><label>Email *</label><input name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label>Mobile Number</label><input name="mobile" type="tel" placeholder="10-digit mobile"></div>
+      <div class="field"><label>Password *</label><input name="password" type="password" required minlength="6" placeholder="Min 6 characters"></div>
+      <div id="registerError" class="form-error hidden"></div>
+      <button type="submit" id="registerBtn" class="btn login-submit">Create Normal User Account</button>
+    </form>
+    <div class="demo-roles" id="demoRolesBox">
+      <div class="demo-label">Quick fill role accounts:</div>
+      <div class="demo-btns demo-btns-5">
+        <button type="button" class="demo-chip super-chip" onclick="fillDemoAccount('superadmin@peddamandyam.local','SuperAdmin@2026')">
+          <b>👑 Super Admin</b><small>Portal Issues + Roads/Drainage Est. + CMS + Users</small>
+        </button>
+        <button type="button" class="demo-chip" onclick="fillDemoAccount('admin@peddamandyam.local','Admin@2026')">
+          <b>Admin</b><small>Village records</small>
+        </button>
+        <button type="button" class="demo-chip" onclick="fillDemoAccount('secretary@peddamandyam.local','Secretary@2026')">
+          <b>Secretary</b><small>Records + Delete</small>
+        </button>
+        <button type="button" class="demo-chip" onclick="fillDemoAccount('staff@peddamandyam.local','Staff@2026')">
+          <b>Staff</b><small>Add/Edit public</small>
+        </button>
+        <button type="button" class="demo-chip" onclick="fillDemoAccount('user@peddamandyam.local','User@2026')">
+          <b>Normal User</b><small>Add resident data</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Record Modal -->
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h3 id="modalTitle">Add record</h3>
+    <form id="recordForm">
+      <div id="formFields" class="form-grid"></div>
+      <div id="formError" class="form-error hidden"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn secondary" onclick="closeModal()" data-i18n="btnCancel">Cancel</button>
+        <button class="btn" id="modalSaveBtn" type="submit" data-i18n="btnSave">Save record</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit User Modal (Super Admin) -->
+<div class="modal" id="editUserModal">
+  <div class="dialog">
+    <h3>Update User Account (Super Admin)</h3>
+    <form id="editUserForm">
+      <input type="hidden" id="editUserId">
+      <div class="form-grid">
+        <div class="field full"><label>Full Name *</label><input id="editUserName" name="full_name" required></div>
+        <div class="field full"><label>Email *</label><input id="editUserEmail" name="email" type="email" required></div>
+        <div class="field"><label>Mobile</label><input id="editUserMobile" name="mobile" type="tel"></div>
+        <div class="field"><label>Role</label>
+          <select id="editUserRole" name="role">
+            <option value="citizen">Normal User</option>
+            <option value="staff">Village Staff</option>
+            <option value="secretary">Panchayat Secretary</option>
+            <option value="admin">Admin</option>
+            <option value="super_admin">Super Admin</option>
+          </select>
+        </div>
+        <div class="field full"><label>New Password (leave blank to keep current)</label><input id="editUserPassword" name="password" type="password" minlength="6" placeholder="Optional password reset"></div>
+      </div>
+      <div id="editUserError" class="form-error hidden"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn secondary" onclick="closeEditUserModal()">Cancel</button>
+        <button type="submit" class="btn">Update User Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Report Portal Issue Modal -->
+<div class="modal" id="portalIssueModal">
+  <div class="dialog">
+    <h3>🚩 Report Portal Issue (Sent to Super Admin)</h3>
+    <p class="muted" style="margin-top:-8px">Report website bugs, login problems, missing village data, or technical issues. Only Super Admin can view and resolve these.</p>
+    <form id="portalIssueForm">
+      <div class="form-grid">
+        <div class="field full"><label>Issue Title *</label><input name="title" required placeholder="Short summary of the portal issue"></div>
+        <div class="field"><label>Issue Area</label>
+          <select name="area">
+            <option>Login</option><option>Role Access</option><option>Village Data</option><option>Schemes</option><option>Roads &amp; Drainage</option><option>UI Bug</option><option>Database</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Priority</label>
+          <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+        </div>
+        <div class="field full"><label>Details *</label><textarea name="description" required placeholder="Describe what happened and what needs to be fixed..."></textarea></div>
+      </div>
+      <div id="portalIssueError" class="form-error hidden"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn secondary" onclick="closePortalIssueModal()">Cancel</button>
+        <button type="submit" class="btn">Submit to Super Admin</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body></html>
