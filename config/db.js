@@ -14,7 +14,10 @@ const db = mysql.createPool({
     connectionLimit: 10,
     queueLimit: 0,
     enableKeepAlive: true,
-    ssl: undefined,
+    ssl: process.env.DB_SSL === "true"
+    ? { minVersion: "TLSv1.2" }
+    : undefined,
+
     allowPublicKeyRetrieval: true
 });
 
